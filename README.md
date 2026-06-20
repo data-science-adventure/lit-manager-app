@@ -1,66 +1,94 @@
-# 1. Initialize the Simple Python Environment (venv)
+# Literature Metadata Analytics Dashboard
 
-## Create the lightweight isolated environment folder named 'env'
+A lightweight, modern, monolithic web application built to ingest, validate, and visualize structured literature tracking files for NLP-to-UML extraction research.
+
+## Tech Stack
+
+- **Backend:** Python, FastAPI, SQLAlchemy, Pydantic, SQLite (Native JSON storage)
+- **Frontend:** React, Vite, Tailwind CSS, Recharts, Lucide Icons
+
+---
+
+## Project Architecture
+
+lit-manager-app/
+├── backend/
+│   ├── database.py      # SQLite connection & session engine
+│   ├── main.py          # FastAPI server & route handlers
+│   ├── models.py        # SQLAlchemy relational/JSON models
+│   └── schemas.py       # Pydantic data validation schemas
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── DashboardCharts.jsx  # Recharts implementation
+│   │   │   └── StatCard.jsx         # UI Individual paper card
+│   │   ├── App.jsx      # Core UI Dashboard manager
+│   │   ├── main.jsx     # React DOM entrypoint mounting
+│   │   └── index.css    # Tailwind styling directives
+│   ├── index.html
+│   └── vite.config.js   # Dev proxy configuration
+├── requirements.txt     # Python environment requirements
+└── package.json         # Node compiler configurations
+
+---
+
+## Local Setup & Installation
+
+### 1. Backend Setup (Python Environment)
+Open a terminal in the project's root folder and execute:
+
+# Initialize a simple virtual environment
 python -m venv env
 
-## Activate the environment
-## On macOS / Linux:
-
-```shell
+# Activate the virtual environment
+# On macOS / Linux:
 source env/bin/activate
-```
-
-## On Windows (Command Prompt):
-
-```shell
+# On Windows (Command Prompt):
 env\Scripts\activate
-```
 
-## On Windows (PowerShell):
-```shell
-./env/Scripts/Activate.ps1
-```
-
-## Install backend python requirements
-
-```shell
+# Install dependencies
 pip install -r requirements.txt
-```
-
-# 2. Set Up the React Frontend Code
 
 
-```shell
+### 2. Frontend Setup (Node Environment)
+Open a second terminal window, navigate to the frontend directory, and install dependencies:
+
 cd frontend
-npm init -y
-npm install react react-dom recharts lucide-react
-npm install -D vite @vitejs/plugin-react
-```
+npm install
 
 
-# 3. Running the App in Development Mode (Recommended)
+---
 
-To run with instant hot reloading as you adjust code styles:
+## Running the Application
 
-In Backend Terminal: (with env activated):
-```shell
-uvicorn backend.main:app --reload --port 8000
-```
+### Development Mode (Recommended)
+Running both servers at the same time gives you instant hot-reloading when editing backend code or frontend styling.
 
-In Frontend Terminal:
+1. Start Backend Server: (In your first terminal with env activated)
+   uvicorn backend.main:app --reload --port 8000
 
-```shell
-npm run vite
-```
+2. Start Frontend Dev Server: (In your second terminal inside the frontend folder)
+   npm run dev
 
+3. Open your browser to http://localhost:5173.
 
-Open your browser to the local address output by Vite (usually http://localhost:5173). Vite will automatically reverse-proxy your API endpoints cleanly to FastAPI.
+### Production Monolith Mode
+To compile the frontend and run everything as a single service from Python:
 
+1. Compile React production assets:
+   cd frontend
+   npm run build
 
-# 4. Compiling the True Monolith (Optional Production Build)
+2. Launch the FastAPI server:
+   uvicorn backend.main:app --port 8000
 
-If you want to run everything entirely off a single command on a single server, execute this inside the frontend/ directory:
+3. Open your browser directly to http://localhost:8000.
 
-```shell
-npm run build
-``
+---
+
+## Core Features & API Contracts
+
+- **JSON Ingestion Engine:** Upload complex nested files directly into zero-configuration SQLite. Pydantic dynamically parses data formats and safeguards database sanitization.
+- GET /api/v1/records - Retrieves all parsed documents in their original structured hierarchy.
+- POST /api/v1/records/upload - Validates and populates target literature tables.
+- DELETE /api/v1/records/clear - Clears the database.
