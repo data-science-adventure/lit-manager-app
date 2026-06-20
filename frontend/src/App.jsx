@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import StatCard from './components/StatCard';
 import DashboardCharts from './components/DashboardCharts';
-import DetailModal from './components/DetailModal'; // 1. Import the modal component
+import DetailModal from './components/DetailModal';
+import SearchView from './components/SearchView'; // 1. Import new SearchView page
 
 export default function App() {
+  const [currentTab, setCurrentTab] = useState('dashboard'); // Active routing: dashboard / search
   const [records, setRecords] = useState([]);
   const [uploading, setUploading] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState(null); // 2. Add structural state for modal track
+  const [selectedRecord, setSelectedRecord] = useState(null);
   const [message, setMessage] = useState({ text: '', isError: false });
 
   const fetchRecords = () => {
@@ -51,12 +53,33 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50/60 pb-12">
+      
+      {/* TOP CORE APP LAYER STICKY HEADER BANNER */}
       <nav className="bg-white border-b border-slate-200 py-4 px-8 sticky top-0 z-10 shadow-xs">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-indigo-600 animate-pulse" />
-            <h1 className="text-lg font-bold tracking-tight text-slate-900">Literature Metadata Analytics</h1>
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-indigo-600 animate-pulse" />
+              <h1 className="text-lg font-bold tracking-tight text-slate-900">Literature Analytics</h1>
+            </div>
+            
+            {/* 2. New Tab Navigation System Links 👇 */}
+            <div className="flex items-center border-l pl-6 gap-4 text-xs font-bold uppercase tracking-wider">
+              <button 
+                onClick={() => setCurrentTab('dashboard')} 
+                className={`pb-0.5 transition-colors ${currentTab === 'dashboard' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-400 hover:text-slate-600'}`}
+              >
+                Dashboard Analytics
+              </button>
+              <button 
+                onClick={() => setCurrentTab('search')} 
+                className={`pb-0.5 transition-colors ${currentTab === 'search' ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-slate-400 hover:text-slate-600'}`}
+              >
+                Search Directory
+              </button>
+            </div>
           </div>
+
           <div className="flex items-center gap-3">
             <label className="text-xs font-semibold bg-indigo-600 text-white px-4 py-2 rounded-lg cursor-pointer hover:bg-indigo-700 transition-colors shadow-xs">
               {uploading ? 'Processing File...' : 'Load JSON File'}
@@ -80,7 +103,10 @@ export default function App() {
           </div>
         )}
 
-        {records.length > 0 ? (
+        {/* 3. Conditional Sub-view router mounting conditional matrix 👇 */}
+        {currentTab === 'search' ? (
+          <SearchView onRowClick={(row) => setSelectedRecord(row)} />
+        ) : records.length > 0 ? (
           <>
             <DashboardCharts records={records} />
             <div className="flex items-baseline justify-between mb-4">
@@ -95,7 +121,7 @@ export default function App() {
                   paradigm={r.metadata?.extraction_paradigm}
                   summary={r.editorial_critique?.core_contribution}
                   publisher={r.metadata?.publisher}
-                  onClick={() => setSelectedRecord(r)} // 3. Set target data on action click
+                  onClick={() => setSelectedRecord(r)}
                 />
               ))}
             </div>
@@ -108,7 +134,6 @@ export default function App() {
         )}
       </main>
 
-      {/* 4. Overlay rendering condition when a record is active */}
       {selectedRecord && (
         <DetailModal 
           record={selectedRecord} 
