@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import StatCard from './components/StatCard';
 import DashboardCharts from './components/DashboardCharts';
+import DetailModal from './components/DetailModal'; // 1. Import the modal component
 
 export default function App() {
   const [records, setRecords] = useState([]);
   const [uploading, setUploading] = useState(false);
+  const [selectedRecord, setSelectedRecord] = useState(null); // 2. Add structural state for modal track
   const [message, setMessage] = useState({ text: '', isError: false });
 
   const fetchRecords = () => {
@@ -93,6 +95,7 @@ export default function App() {
                   paradigm={r.metadata?.extraction_paradigm}
                   summary={r.editorial_critique?.core_contribution}
                   publisher={r.metadata?.publisher}
+                  onClick={() => setSelectedRecord(r)} // 3. Set target data on action click
                 />
               ))}
             </div>
@@ -104,6 +107,14 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {/* 4. Overlay rendering condition when a record is active */}
+      {selectedRecord && (
+        <DetailModal 
+          record={selectedRecord} 
+          onClose={() => setSelectedRecord(null)} 
+        />
+      )}
     </div>
   );
 }

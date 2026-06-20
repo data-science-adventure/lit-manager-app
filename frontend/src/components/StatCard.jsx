@@ -1,8 +1,12 @@
 import React from 'react';
 
-export default function StatCard({ title, year, paradigm, summary, publisher }) {
+// Added onClick property here 👇
+export default function StatCard({ title, year, paradigm, summary, publisher, onClick }) {
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+    <div 
+      onClick={onClick}
+      className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
+    >
       <div className="flex items-start justify-between gap-4">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{publisher || "IEEE"}</span>
         <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
