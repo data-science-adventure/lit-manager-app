@@ -11,6 +11,7 @@ A lightweight, modern, monolithic web application built to ingest, validate, and
 
 ## Project Architecture
 
+```sh
 lit-manager-app/
 ├── backend/
 │   ├── database.py      # SQLite connection & session engine
@@ -29,8 +30,7 @@ lit-manager-app/
 │   └── vite.config.js   # Dev proxy configuration
 ├── requirements.txt     # Python environment requirements
 └── package.json         # Node compiler configurations
-
----
+```
 
 ## Local Setup & Installation
 
@@ -38,24 +38,37 @@ lit-manager-app/
 Open a terminal in the project's root folder and execute:
 
 # Initialize a simple virtual environment
+
+```sh
 python -m venv env
+```
 
 # Activate the virtual environment
 # On macOS / Linux:
+
+```sh
 source env/bin/activate
+```
+
 # On Windows (Command Prompt):
+
+```sh
 env\Scripts\activate
+```
 
 # Install dependencies
-pip install -r requirements.txt
 
+```sh
+pip install -r requirements.txt
+```
 
 ### 2. Frontend Setup (Node Environment)
 Open a second terminal window, navigate to the frontend directory, and install dependencies:
 
+```sh
 cd frontend
 npm install
-
+```
 
 ---
 
@@ -70,25 +83,28 @@ Running both servers at the same time gives you instant hot-reloading when editi
 2. Start Frontend Dev Server: (In your second terminal inside the frontend folder)
    npm run dev
 
-3. Open your browser to http://localhost:5173.
+3. Open your browser to `http://localhost:5173`.
 
 ### Production Monolith Mode
 To compile the frontend and run everything as a single service from Python:
 
 1. Compile React production assets:
-   cd frontend
-   npm run build
+```sh
+cd frontend
+npm run build
+```
 
-2. Launch the FastAPI server:
-   uvicorn backend.main:app --port 8000
+1. Launch the FastAPI server:
 
-3. Open your browser directly to http://localhost:8000.
+```sh
+uvicorn backend.main:app --port 8000
+```
 
----
+2. Open your browser directly to `http://localhost:8000`.
 
 ## Core Features & API Contracts
 
 - **JSON Ingestion Engine:** Upload complex nested files directly into zero-configuration SQLite. Pydantic dynamically parses data formats and safeguards database sanitization.
-- GET /api/v1/records - Retrieves all parsed documents in their original structured hierarchy.
-- POST /api/v1/records/upload - Validates and populates target literature tables.
-- DELETE /api/v1/records/clear - Clears the database.
+- `GET /api/v1/records` - Retrieves all parsed documents in their original structured hierarchy.
+- `POST /api/v1/records/upload` - Validates and populates target literature tables.
+- `DELETE /api/v1/records/clear` - Clears the database.
