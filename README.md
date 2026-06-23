@@ -78,11 +78,16 @@ npm install
 Running both servers at the same time gives you instant hot-reloading when editing backend code or frontend styling.
 
 1. Start Backend Server: (In your first terminal with env activated)
-   uvicorn backend.main:app --reload --port 8000
+
+```sh
+uvicorn backend.main:app --reload --port 8000
+```
 
 2. Start Frontend Dev Server: (In your second terminal inside the frontend folder)
-   npm run dev
 
+```sh
+npm run dev
+```
 3. Open your browser to `http://localhost:5173`.
 
 ### Production Monolith Mode
